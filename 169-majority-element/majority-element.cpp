@@ -1,20 +1,15 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int n = nums.size();
-        unordered_map<int, int> counts;
+        int count=0;
+        int candidate=0;
         for(int num:nums){
-            counts[num]++;
-        }
-        int most_freq = 0;
-        int most_freq_key = 0;
-        for(const auto& pair:counts){
-            if(pair.second>most_freq){
-                most_freq = pair.second;
-                most_freq_key = pair.first;
+            if(count==0){
+                candidate=num;
             }
+            count+=(candidate==num)?1:-1;
         }
-        return most_freq_key;
+        return candidate;
     }
 };
-// T.C.: O(n), S.C.: O(n)
+// T.C.: O(n), S.C.: O(1)
